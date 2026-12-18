@@ -1,0 +1,9 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:#111;background:#fff;font-size:16px}
+h1,h2,h3,.hd{font-family:Montserrat,Poppins,Arial,sans-serif}.bebas{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;letter-spacing:.02em}.serif{font-family:'Playfair Display',Georgia,serif}
+a,button,input,select,summary{transition:all .2s}:focus-visible{outline:2px solid #C5A46D;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;background:#111;color:#fff;font-weight:600;font-size:14px;letter-spacing:.04em}.btn:hover{background:#333}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn2{background:#fff;color:#111;border:1px solid #111}.btn2:hover{background:#f6f6f6}
+.chip{min-height:44px;min-width:44px;border:1px solid #ccc;padding:0 12px}.chip[aria-pressed=true]{border-color:#111;background:#111;color:#fff}.chip:disabled{text-decoration:line-through;color:#aaa;background:#f6f6f6}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08)}}.zoom{animation:zoom 8s linear infinite alternate}
