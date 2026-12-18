@@ -1,6 +1,6 @@
 export type V={sku:string;productId:string;colourName:string;colourHex:string;size:string;stock:{thane:number;mulund:number}}
 export type P={id:string;slug:string;title:string;dept:string;category:string;tags:string[];pricePaise:number;mrpPaise:number;releasedAt:string;rank:number;description:string;fabric:string;care:string;fit:string;relatedIds:string[];colours:{n:string;h:string}[];sizes:string[];variants:V[]}
-export const BRANCHES=[{id:'thane',name:'Thane East'},{id:'mulund',name:'Mulund West'}] as const
+export const BRANCHES=[{id:'thane',name:'Vartak Nagar, Thane'}] as const
 export const inr=(paise:number)=>'₹'+(paise/100).toLocaleString('en-IN',{minimumFractionDigits:paise%100?2:0,maximumFractionDigits:2})
 export const off=(p:P)=>p.mrpPaise>p.pricePaise?Math.round((1-p.pricePaise/p.mrpPaise)*100):0
 export const tot=(v:V)=>v.stock.thane+v.stock.mulund
@@ -20,10 +20,10 @@ const S:Spec[]=[
 const slug=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 export const PRODUCTS:P[]=S.map(([dept,category,title,cols,price,mrp,sizes,tags],i)=>{
  const id='p'+String(i+1).padStart(2,'0'),sl=slug(title)
- const variants:V[]=[];cols.forEach((c,ci)=>sizes.forEach((s,si)=>{const h=(i*7+ci*5+si*3)%9;let st={thane:h%4,mulund:(h+si)%5}
-  if(sl==='premium-relaxed-fit-track-pants'){if(c==='Black'&&s==='L')st={thane:3,mulund:0};if(c==='Grey'&&s==='XL')st={thane:2,mulund:4};if(c==='Navy'&&s==='XXL')st={thane:0,mulund:0}}
-  variants.push({sku:`MB-${id.toUpperCase()}-${c.slice(0,3).toUpperCase()}-${s}`,productId:id,colourName:c,colourHex:H[c],size:s,stock:st})}))
- return{id,slug:sl,title,dept,category,tags:[...tags,...(i%5===0||i%7===3?['new']:[])],pricePaise:price,mrpPaise:mrp,releasedAt:new Date(2026,5,30-i).toISOString(),rank:(i*17)%40,description:`${title} from Mamba Boutique. Sample description for the demo.`,fabric:'Cotton blend (sample)',care:'Machine wash cold. Do not bleach.',fit:category==='kurtas'?'Regular fit':'Relaxed fit',relatedIds:[],colours:cols.map(c=>({n:c,h:H[c]})),sizes,variants}})
+ const variants:V[]=[];cols.forEach((c,ci)=>sizes.forEach((s,si)=>{const h=(i*7+ci*5+si*3)%9;let st={thane:Math.max(0,(h+si)%6-1),mulund:0}
+  if(sl==='premium-relaxed-fit-track-pants'){if(c==='Black'&&s==='L')st={thane:3,mulund:0};if(c==='Grey'&&s==='XL')st={thane:6,mulund:0};if(c==='Navy'&&s==='XXL')st={thane:0,mulund:0}}
+  variants.push({sku:`CH-${id.toUpperCase()}-${c.slice(0,3).toUpperCase()}-${s}`,productId:id,colourName:c,colourHex:H[c],size:s,stock:st})}))
+ return{id,slug:sl,title,dept,category,tags:[...tags,...(i%5===0||i%7===3?['new']:[])],pricePaise:price,mrpPaise:mrp,releasedAt:new Date(2026,5,30-i).toISOString(),rank:(i*17)%40,description:`${title} from Clothing Hub. Sample description for the demo.`,fabric:'Cotton blend (sample)',care:'Machine wash cold. Do not bleach.',fit:category==='kurtas'?'Regular fit':'Relaxed fit',relatedIds:[],colours:cols.map(c=>({n:c,h:H[c]})),sizes,variants}})
 PRODUCTS.forEach((p,i)=>{p.relatedIds=PRODUCTS.filter(q=>q.id!==p.id&&q.category===p.category).concat(PRODUCTS.filter(q=>q.dept===p.dept&&q.category!==p.category)).slice(0,4).map(q=>q.id)})
 export const BY_ID=Object.fromEntries(PRODUCTS.map(p=>[p.id,p])) as Record<string,P>
 export const BY_SLUG=Object.fromEntries(PRODUCTS.map(p=>[p.slug,p])) as Record<string,P>

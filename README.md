@@ -1,4 +1,4 @@
-# Mamba Boutique – Demo Storefront
+# Clothing Hub – Demo Storefront
 Next.js 14 + TypeScript + Tailwind + Zustand. Local sample data only. No payments, real orders or external services.
 
 ## Windows setup
@@ -15,7 +15,7 @@ Other commands: `npm run build`, `npm start`, `npm run lint`, `npm test` (pricin
 
 ## Demo notes
 - Pages: `/`, `/shop`, `/products/[slug]`, `/combos?offer=tracks|shirts`, `/wedding`, `/cart` (checkout via "Proceed to Checkout"), `/wishlist`.
-- Coupon: `MAMBA10`. Reset: footer "Reset demo data" (clears bag, wishlist and coupon only).
+- Coupon: `HUB10`. Reset: footer "Reset demo data" (clears bag, wishlist and coupon only).
 - Data: `lib/data.ts` (40 products, branch stock, offers, looks), `lib/pricing.ts` (shared offer maths in paise), `lib/store.ts` (persisted state).
 - Images live in `public/images` (supplied sample photos, mapped to products in `components.tsx` → `IMG`). Sample images only: replace with owner-approved photos before launch.
 - Stock, store details and checkout are demonstrations. Branch addresses, maps, phone and WhatsApp number are unconfirmed ("pending confirmation").

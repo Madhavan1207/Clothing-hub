@@ -13,8 +13,8 @@ export const useS=create<S>()(persist((set,get)=>({lines:[],wish:[],recent:[],co
  remove:sku=>set({lines:get().lines.filter(l=>l.sku!==sku)}),
  toggleWish:id=>{const w=get().wish;set({wish:w.includes(id)?w.filter(x=>x!==id):[...w,id]});get().say(w.includes(id)?'Removed from wishlist':'Saved to wishlist')},
  seen:id=>set({recent:[id,...get().recent.filter(x=>x!==id)].slice(0,6)}),
- apply:c=>{const x=c.trim().toUpperCase();if(get().coupon)return set({msg:'Coupon already applied'});if(x!=='MAMBA10')return set({msg:'Invalid coupon code'});set({coupon:x,msg:'MAMBA10 applied'})},
+ apply:c=>{const x=c.trim().toUpperCase();if(get().coupon)return set({msg:'Coupon already applied'});if(x!=='HUB10')return set({msg:'Invalid coupon code'});set({coupon:x,msg:'HUB10 applied'})},
  removeCoupon:()=>set({coupon:'',msg:'Coupon removed'}),clearBag:()=>set({lines:[],coupon:'',msg:''}),
  reset:()=>set({lines:[],wish:[],recent:[],coupon:'',msg:''})}),
- {name:'mamba-demo',partialize:s=>({lines:s.lines,wish:s.wish,recent:s.recent,coupon:s.coupon}),
+ {name:'clothinghub-demo',partialize:s=>({lines:s.lines,wish:s.wish,recent:s.recent,coupon:s.coupon}),
   merge:(p:any,c)=>({...c,...p,lines:(p?.lines||[]).filter((l:Line)=>VAR[l.sku]).map((l:Line)=>({...l,qty:Math.min(l.qty,tot(VAR[l.sku]))})).filter((l:Line)=>l.qty>0)})}))
